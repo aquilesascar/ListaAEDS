@@ -1,110 +1,47 @@
-# Exercícios com Árvores Binárias de Busca (BST) em Java
+# Lista de Exercícios de AEDS: Árvore Binária de Busca em Java
 
-![Java](https://img.shields.io/badge/Language-Java-blue.svg)
-![License](https://img.shields.io/badge/License-MIT-green.svg)
+Resolução de uma lista de exercícios de Algoritmos e Estruturas de Dados (AEDS) sobre árvores binárias de busca (BST) com chaves inteiras.
 
-Este repositório contém a implementação em Java de vários algoritmos e operações clássicas relacionadas a **Árvores Binárias de Busca (Binary Search Trees - BST)**. O projeto foi desenvolvido como uma forma de praticar e demonstrar conceitos fundamentais de estruturas de dados.
+## O que foi implementado
 
-## 📖 Sobre o Projeto
+Todos os métodos ficam na classe `BST`:
 
-O objetivo principal é fornecer soluções claras e bem documentadas para uma lista de exercícios propostos, cobrindo desde a criação e manipulação básica de uma BST até algoritmos mais específicos para análise de suas propriedades.
+| Exercício | Método | Abordagem |
+|---|---|---|
+| 1. Menor valor da árvore | `findMinIterative()` | Iterativa: desce até o nó mais à esquerda |
+| 2. Percursos | `inorder()`, `preorder()`, `postorder()` | Recursiva |
+| 3. Inserção e remoção | `insert(int)`, `delete(int)` | Recursiva. Na remoção de um nó com dois filhos, usa o sucessor em ordem |
+| 4. Altura da árvore | `calculateHeightIterative()` | Iterativa, percorrendo nível a nível (BFS) com uma fila. Conta arestas: uma árvore só com a raiz tem altura 0 |
+| 5. Caminhos da raiz até cada folha | `findPathsToLeaves()` | Recursiva com backtracking. Retorna `List<List<Integer>>` |
+| 6. Nós em níveis ímpares | `countNodesAtOddLevels()` | BFS. A raiz fica no nível 1 |
+| 7. Nós com chave par | `countEvenKeyNodes()` | Recursiva |
 
----
+O `Main` executa o exercício 3: insere as chaves `7, 8, 4, 3, 2, 1, 6, 5`, mostra os três percursos, remove o `7` (a raiz) e o `6` e exibe a árvore final em ordem. Os outros métodos estão na classe `BST`, mas o `Main` não os chama.
 
-## 🚀 Exercícios Resolvidos
+## Tecnologias
 
-Abaixo estão os problemas implementados neste projeto:
+- Java 22 (`pom.xml`)
+- Maven
+- IntelliJ IDEA
 
-1.  **Encontrar o Menor Valor (Iterativo)**
-    - Uma função não recursiva que retorna o menor valor contido na árvore, navegando até o nó mais à esquerda.
+## Estrutura
 
-2.  **Percursos na Árvore (Traversals)**
-    - Apresentação da ordem de visita dos nós para os três percursos principais em uma árvore de exemplo:
-      - `In-order` (Esquerda, Raiz, Direita)
-      - `Pre-order` (Raiz, Esquerda, Direita)
-      - `Post-order` (Esquerda, Direita, Raiz)
+```
+src/main/java/org/example/
+├── BST.java    # árvore e métodos dos exercícios
+├── Node.java   # nó (chave e filhos esquerdo/direito)
+└── Main.java   # demonstração do exercício 3
+```
 
-3.  **Ciclo de Vida de uma Árvore**
-    - Simulação completa das operações:
-      a. Inserção sequencial de uma lista de chaves (`7, 8, 4, 3, 2, 1, 6, 5`).
-      b. Exibição dos percursos `in-order`, `pre-order` e `post-order` da árvore resultante.
-      c. Remoção de dois nós (`7` e `6`) para demonstrar o algoritmo de deleção.
+## Como executar
 
-4.  **Calcular a Altura (Iterativo)**
-    - Um algoritmo que utiliza travessia em largura (BFS) com uma fila para calcular a altura da árvore de forma iterativa.
+Na raiz do repositório:
 
-5.  **Encontrar Caminhos até as Folhas**
-    - Um algoritmo que retorna uma lista com todos os caminhos possíveis da raiz até cada um dos nós folha.
+```sh
+javac -d out src/main/java/org/example/*.java
+java -cp out org.example.Main
+```
 
-6.  **Contar Nós em Níveis Ímpares**
-    - Um algoritmo que conta a quantidade total de nós localizados nos níveis ímpares da árvore (considerando a raiz como nível 1).
+## Autor
 
-7.  **Contar Nós com Chaves Pares**
-    - Uma função que percorre a árvore e retorna o número total de nós cujas chaves são valores pares.
-
-8.  **Contar Nós com Exatamente 1 Filho**
-    - Uma função que percorre a árvore e conta quantos nós possuem exatamente um filho (seja ele esquerdo ou direito).
-
----
-
-## 🛠️ Estrutura das Classes
-
-O projeto está estruturado em duas classes principais para facilitar a compreensão e a reutilização do código:
-
--   `Node.java`: Representa um nó individual na árvore. Contém a chave (`key`) e referências para os filhos esquerdo (`left`) e direito (`right`).
-
-    ```java
-    class Node {
-        int key;
-        Node left, right;
-        // ...
-    }
-    ```
-
--   `BST.java`: Encapsula toda a lógica da Árvore Binária de Busca. Contém a referência para a raiz (`root`) e implementa todos os métodos de operação e os algoritmos dos exercícios.
-    ```java
-    class BST {
-        Node root;
-        // ... Métodos de inserção, remoção, percursos, etc.
-    }
-    ```
-
----
-
-## ⚙️ Como Executar
-
-Para compilar e executar o projeto localmente, siga os passos abaixo.
-
-### Pré-requisitos
-
--   [Java Development Kit (JDK)](https://www.oracle.com/java/technologies/downloads/) versão 11 ou superior.
-
-### Passos
-
-1.  **Clone o repositório:**
-    ```sh
-    git clone [https://github.com/seu-usuario/seu-repositorio.git](https://github.com/seu-usuario/seu-repositorio.git)
-    cd seu-repositorio
-    ```
-
-2.  **Compile os arquivos Java:**
-    (Assumindo que você tem as classes `Node.java`, `BST.java` e `Main.java` no mesmo diretório)
-    ```sh
-    javac *.java
-    ```
-
-3.  **Execute a classe principal para ver os resultados:**
-    A classe `Main.java` contém exemplos de uso para demonstrar as funcionalidades.
-    ```sh
-    java Main
-    ```
-
----
-
-## 📜 Licença
-
-Este projeto está sob a licença MIT.
-
----
-
-[![GitHub](https://img.shields.io/badge/GitHub-Profile-black?style=flat-square&logo=github)](https://github.com/aquilesascar)
+Aquiles Ascar ([github.com/aquilesascar](https://github.com/aquilesascar))
